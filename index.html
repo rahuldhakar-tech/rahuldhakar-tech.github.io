@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rahul Singh Dhakar — Portfolio</title>
+  <meta name="description" content="Rahul Singh Dhakar — Data Analytics & Operations Specialist. Power BI, SQL, Operations Strategy. Portfolio and projects." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f7fbfb;
+      --surface:#ffffff;
+      --text:#102034;
+      --muted:#6b7280;
+      --line:#e6eef0;
+      --brand:#17d3c0;
+      --brand-2:#2ec4b6;
+      --accent:#8a6cff;
+      --radius:16px;
+      --shadow:0 18px 40px rgba(16,32,52,.06);
+      --container:1200px;
+      --cta:#16223b;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth} 
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;} a{color:inherit;text-decoration:none} .container{max-width:var(--container);margin:auto;padding:0 24px}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);} 
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;} 
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--text)} 
+    .brand .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2))} 
+    nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0} nav a{color:var(--muted);font-weight:600} nav a:hover, nav a.active{color:var(--text)} 
+    .cta-nav{padding:8px 14px;border-radius:8px;background:linear-gradient(135deg,var(--cta),#2b3350);color:#fff;font-weight:700} 
+    .menu-btn{display:none;border:1px solid var(--line);background:transparent;border-radius:10px;padding:8px 10px;color:var(--text)} 
+    @media (max-width:990px){nav ul{display:none}.menu-btn{display:inline-block}.mobile-nav{display:none;position:absolute;left:0;right:0;top:56px;background:#fff;border-bottom:1px solid var(--line)} .mobile-nav ul{list-style:none;margin:0;padding:12px} .mobile-nav a{display:block;padding:12px;border-radius:10px;color:var(--muted)} .mobile-nav a:hover{background:#f2f6f6;color:var(--text)}}
+
+    /* Sections */
+    section{padding:96px 0} .section-title{font-size:32px;font-weight:800;text-align:center;margin:0 0 12px} .section-sub{color:var(--muted);text-align:center;margin:0 0 36px}
+
+    /* Hero */
+    .hero{padding:120px 0 80px;position:relative;overflow:hidden;background:linear-gradient(180deg, rgba(240,252,252,1) 0%, rgba(247,251,251,1) 60%);} 
+    .glass{background:transparent;border-radius:24px} 
+    .hero-inner{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;text-align:center;position:relative} 
+
+    .hero h1{font-family:'Poppins',Inter,system-ui,sans-serif;font-size:clamp(44px,6.2vw,92px);line-height:0.95;margin:10px 0 8px;font-weight:800;color:var(--text);} 
+    .hero h1 .name{display:block;background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;} 
+    .hero h2{color:#6b7280;font-weight:600;margin:8px 0 18px;font-size:20px} 
+    .badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0} 
+    .badge{padding:8px 14px;border-radius:999px;background:#fff;border:1px solid #f1f4f4;color:var(--muted);font-size:13px;box-shadow:0 6px 16px rgba(16,32,52,.04)} 
+    .badge.primary{background:linear-gradient(90deg,#ecfffb,#eafff7);color:var(--brand);border:1px solid rgba(23,211,192,.12)} 
+    .badge.purple{background:linear-gradient(90deg,#fbf5ff,#f6f0ff);color:var(--accent);border:1px solid rgba(138,108,255,.08)} 
+
+    .hero p{color:var(--muted);max-width:56ch;margin:18px auto 24px;font-size:18px} 
+    .hero p a{color:var(--brand);font-weight:700}
+    .btn{display:inline-flex;align-items:center;gap:10px;border-radius:12px;padding:12px 22px;font-weight:700;transition:transform .18s ease, box-shadow .18s ease} 
+    .btn.primary{background:linear-gradient(90deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 14px 36px rgba(46,196,182,.18)} 
+    .btn.secondary{border:1px solid #e6f6f3;background:#fff;color:var(--text)} 
+    .btn:hover{transform:translateY(-3px)} 
+
+    .hero-bg-blob{position:absolute;left:6%;top:8%;width:520px;height:520px;background:radial-gradient(circle at 30% 30%, rgba(23,211,192,.25), transparent 45%);filter:blur(36px);pointer-events:none;opacity:.95} 
+    .hero-bg-blob.right{right:6%;left:auto;top:20%;background:radial-gradient(circle at 60% 60%, rgba(135,220,210,.18), transparent 45%);width:460px;height:460px;filter:blur(36px);} 
+    .hero-dots{position:absolute;right:4%;bottom:6%;width:16px;height:16px;background:linear-gradient(90deg,var(--brand),var(--brand-2));border-radius:50%;box-shadow:0 8px 28px rgba(23,211,192,.15)} 
+
+    .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px;max-width:1000px;margin-left:auto;margin-right:auto} 
+    .stat{background:var(--surface);border-radius:12px;padding:22px;box-shadow:0 8px 24px rgba(16,32,52,.04);text-align:center;border:1px solid #f0f7f6} 
+    .stat h3{margin:0;font-size:24px;color:var(--brand);font-weight:800} .stat p{margin:8px 0 0;color:var(--muted);font-size:13px}
+
+    @media (max-width:980px){.stats-row{grid-template-columns:repeat(2,1fr)} .hero h1{font-size:44px}}
+
+    /* Expertise: colourful gradient tiles */
+    .services-wrap{max-width:1200px;margin:0 auto}
+    .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .service-card{border-radius:14px;padding:30px;color:#fff;position:relative;overflow:hidden;min-height:140px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 10px 30px rgba(16,32,52,.06)}
+    .service-card .icon{font-size:22px;margin-bottom:12px}
+    .service-card h4{margin:0 0 10px;font-size:20px}
+    .service-card p{margin:0;color:rgba(255,255,255,.92);line-height:1.6;font-size:14px}
+    .service-green{background:linear-gradient(135deg,#19c879,#00c853)}
+    .service-cyan{background:linear-gradient(135deg,#1fc1c4,#00bcd4)}
+    .service-purple{background:linear-gradient(135deg,#8a6cff,#9f66ff)}
+    .service-yellow{background:linear-gradient(135deg,#ffb84d,#ffb020)}
+    .service-card::after{content:'';position:absolute;right:-30px;top:-30px;width:180px;height:180px;border-radius:50%;opacity:.12;background:#fff}
+    @media (max-width:1100px){.services-grid{grid-template-columns:repeat(2,1fr)}} @media (max-width:620px){.services-grid{grid-template-columns:1fr}}
+
+    /* Projects (3 items) */
+    .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:20px}
+    .portfolio{background:var(--surface);border-radius:12px;border:1px solid #eef3f3;overflow:hidden;box-shadow:0 10px 30px rgba(16,32,52,.04)}
+    .portfolio .thumb{height:180px;display:block;background-size:contain;background-repeat:no-repeat;background-position:center;padding:20px 40px}
+    .portfolio .content{padding:20px}
+    .portfolio h4{margin:0 0 8px}
+    .portfolio p{margin:0 0 12px;color:var(--muted)}
+    .tag{display:inline-block;background:#f6fbfa;border:1px solid #eef7f6;padding:6px 10px;border-radius:999px;margin-right:8px;font-size:13px;color:var(--muted)}
+    .portfolio .actions{display:flex;gap:10px;margin-top:14px}
+    .btn.outline{background:#fff;border:1px solid #eef3f3;color:var(--text);padding:10px 14px;border-radius:8px}
+
+    @media (max-width:980px){.portfolio-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:620px){.portfolio-grid{grid-template-columns:1fr}}
+
+    /* Experience cards */
+    .exp-cards{display:grid;gap:22px;max-width:1000px;margin:0 auto}
+    .exp-card{background:var(--surface);padding:22px;border-radius:12px;border:1px solid #eef3f3;box-shadow:0 10px 30px rgba(16,32,52,.04)}
+    .exp-card h4{margin:0 0 4px}
+    .exp-meta{float:right;color:var(--muted);font-weight:600;font-size:13px}
+    .exp-card p{margin:6px 0;color:var(--brand)}
+    .exp-card ul{margin:12px 0 0;padding-left:18px;color:var(--muted)}
+    .exp-tags{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+
+    /* Skills & Expertise */
+    .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:1100px;margin:0 auto}
+    .skill-card{background:var(--surface);border-radius:12px;padding:18px;border:1px solid #eef3f3;box-shadow:0 8px 24px rgba(16,32,52,.03)}
+    .skill{display:flex;align-items:center;gap:12px;margin:12px 0}
+    .skill .label{min-width:170px;color:var(--text)}
+    .progress{flex:1;height:8px;border-radius:999px;background:#f1f6f6;overflow:hidden;border:1px solid #eef6f6}
+    .progress div{height:100%;background:linear-gradient(90deg,var(--cta),#2b3350)} .percent{min-width:42px;text-align:right;color:var(--muted)}
+    @media (max-width:980px){.skills-grid{grid-template-columns:1fr}}
+
+    /* Tools & tech: removed Python & Tableau */
+    .tools-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px}
+    .tools-grid span{padding:10px 18px;border-radius:8px;border:1px solid #eef3f3;background:#fff;font-size:14px;color:var(--muted)}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:26px;align-items:flex-start;max-width:1100px;margin:0 auto}
+    .contact-info .resume{margin-top:16px;padding:12px;border:1px dashed #eef3f3;border-radius:12px;background:linear-gradient(90deg,#f3fffd,#f7fdfb);text-align:center}
+    .contact-form{display:flex;flex-direction:column;gap:14px}
+    .contact-form input,.contact-form select,.contact-form textarea{padding:12px 14px;border-radius:8px;border:1px solid #eef3f3;background:#fff;color:var(--text)}
+    .contact-form textarea{min-height:140px;resize:vertical}
+    .contact-form button{border:0;border-radius:8px;padding:12px 16px;font-weight:800;background:linear-gradient(90deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 14px 36px rgba(46,196,182,.12)}
+    @media (max-width:980px){.contact-grid{grid-template-columns:1fr}}
+
+    /* Footer */
+    footer{padding:60px 0;text-align:center;color:var(--muted);border-top:1px solid var(--line);background:transparent}
+    .footer-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 260px;gap:22px;align-items:start}
+    @media (max-width:900px){.footer-grid{grid-template-columns:1fr}}
+
+    /* Reveal animation helper */
+    .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease} .reveal.show{opacity:1;transform:none}
+  </style>
+</head>
+<body id="top">
+
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="dot"></span> RSD</div>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#expertise">Expertise</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="cta-nav" href="#contact">Get in Touch</a>
+      <button class="menu-btn" id="menuBtn">Menu ▾</button>
+    </div>
+
+    <div class="mobile-nav container" id="mobileNav" style="display:none;">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container glass">
+      <div class="hero-inner">
+        <div style="padding:14px 28px">
+          <div style="text-align:center">
+            <h1>Hi, I'm <span class="name">Rahul Singh<br/>Dhakar</span></h1>
+            <h2>Data Analytics &amp; Operations Specialist</h2>
+
+            <div class="badges">
+              <span class="badge primary">Power BI</span>
+              <span class="badge">SQL</span>
+              <span class="badge purple">Operations Strategy</span>
+            </div>
+
+            <p>I build <a href="#projects">actionable dashboards</a> and <a href="#expertise">operational pipelines</a> that improve revenue, utilization and decision-making for operations and service businesses.</p>
+
+            <div style="display:flex;gap:12px;justify-content:center;margin-top:12px;flex-wrap:wrap">
+              <a href="#projects" class="btn primary">👁 View Projects</a>
+              <a href="#contact" class="btn secondary">💬 Let's Talk</a>
+              <a href="https://drive.google.com/file/d/1L52hkxEOlDwyBle3AIhDKfqNS9OmyGnm/view?usp=sharing" target="_blank" rel="noopener" class="btn secondary">⬇ Download Resume</a>
+            </div>
+
+            <div class="stats-row" style="margin-top:44px">
+              <div class="stat"><h3>13.7%</h3><p>monthly revenue from new export channel</p></div>
+              <div class="stat"><h3>18%</h3><p>MoM revenue growth (pilot channel)</p></div>
+              <div class="stat"><h3>97%</h3><p>capacity utilization (operations optimization)</p></div>
+              <div class="stat"><h3>8.33 CGPA</h3><p>B.Tech, MANIT Bhopal</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-bg-blob" aria-hidden="true"></div>
+    <div class="hero-bg-blob right" aria-hidden="true"></div>
+    <div class="hero-dots" aria-hidden="true"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="reveal">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-sub">I combine SQL &amp; Power BI expertise with hands-on operations experience to design dashboards and processes that drive measurable results.</p>
+
+      <div class="about-grid" style="display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:start;">
+        <div>
+          <h4 style="color:var(--brand)">Background</h4>
+          <p>
+            Rahul Singh Dhakar is a B.Tech graduate in Materials &amp; Metallurgical Engineering from MANIT Bhopal (CGPA 8.33) who builds data-driven BI solutions and operational improvements for small-to-medium businesses.
+          </p>
+          <p>
+            He combines SQL &amp; Power BI expertise with hands-on operations experience to design dashboards and processes that drive measurable results.
+          </p>
+        </div>
+
+        <div>
+          <div style="background:var(--surface);padding:18px;border-radius:12px;border:1px solid #eef3f3;margin-bottom:14px">
+            <div style="display:flex;gap:12px;align-items:center">
+              <div style="width:44px;height:44px;background:#ecfffb;border-radius:8px;display:flex;align-items:center;justify-content:center">🎓</div>
+              <div>
+                <div style="font-weight:700">Education</div>
+                <div style="font-weight:700">B.Tech, Materials &amp; Metallurgical Engineering</div>
+                <div style="color:var(--muted)">Maulana Azad National Institute of Technology, Bhopal</div>
+                <div style="margin-top:8px;color:var(--brand);font-weight:700">CGPA: 8.33</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section id="expertise" class="reveal">
+    <div class="container services-wrap">
+      <h2 class="section-title">Expertise</h2>
+      <p class="section-sub">Comprehensive data analytics and operations solutions to transform your business operations</p>
+
+      <div class="services-grid">
+        <div class="service-card service-green">
+          <div class="icon">📊</div>
+          <h4>Data Dashboarding</h4>
+          <p>Interactive KPI dashboards, DAX measures, automated refresh with Power BI for real-time business insights.</p>
+        </div>
+
+        <div class="service-card service-cyan">
+          <div class="icon">🗄️</div>
+          <h4>SQL &amp; Data Modeling</h4>
+          <p>ETL views, stored procedures, data validation and aggregated KPI views for robust data architecture.</p>
+        </div>
+
+        <div class="service-card service-purple">
+          <div class="icon">📈</div>
+          <h4>Analytics Consulting</h4>
+          <p>KPI design, anomaly detection, growth &amp; revenue analysis to drive strategic decision-making.</p>
+        </div>
+
+        <div class="service-card service-yellow">
+          <div class="icon">⚙️</div>
+          <h4>Operations Optimization</h4>
+          <p>Capacity planning, vendor management, S&amp;OP improvements for maximum operational efficiency.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="reveal">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-sub">Real-world projects demonstrating measurable business impact through data analytics and operations optimization</p>
+
+      <div class="portfolio-grid">
+        <!-- 1 -->
+        <article class="portfolio">
+          <div class="thumb" style="background-image:url('https://thereportinghub.com/img/power-bi-dashboards/operational-efficiency-dashboard.svg');"></div>
+          <div class="content">
+            <h4>Coffee Sales Insights Dashboard</h4>
+            <p>Comprehensive Power BI solution addressing fragmented sales reporting through automated DAX measures and SQL views, enabling peak window analysis and SKU performance optimization.</p>
+            <ul>
+              <li>Improved allocation targeting by 25%</li>
+              <li>Reduced reporting time by 60%</li>
+              <li>Enhanced promotion effectiveness</li>
+            </ul>
+            <div style="margin-top:10px">
+              <span class="tag">Power BI</span><span class="tag">SQL Server</span><span class="tag">DAX</span><span class="tag">Excel</span>
+            </div>
+            <div class="actions" style="margin-top:12px">
+              <a class="btn outline" href="https://github.com/rahuldhakar-tech/Coffee-shop-sales" target="_blank" rel="noopener">Code</a>
+              <a class="btn primary" href="https://github.com/rahuldhakar-tech/Coffee-shop-sales" target="_blank" rel="noopener">View Live</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="portfolio">
+          <div class="thumb" style="background-image:url('https://thereportinghub.com/img/power-bi-dashboards/customer-insights-dashboard.svg');"></div>
+          <div class="content">
+            <h4>Hospital Management Analytics</h4>
+            <p>End-to-end Power BI solution with SQL Server views and stored procedures, transforming opaque appointment and billing KPIs into actionable insights.</p>
+            <ul>
+              <li>40% faster billing processes</li>
+              <li>Optimized doctor workload distribution</li>
+              <li>Identified high-revenue patient segments</li>
+            </ul>
+            <div style="margin-top:10px">
+              <span class="tag">Power BI</span><span class="tag">SQL Server</span><span class="tag">Stored Procedures</span><span class="tag">Healthcare</span>
+            </div>
+            <div class="actions" style="margin-top:12px">
+              <a class="btn outline" href="https://github.com/rahuldhakar-tech/Hospital-Management-Analytics" target="_blank" rel="noopener">Code</a>
+              <a class="btn primary" href="https://github.com/rahuldhakar-tech/Hospital-Management-Analytics" target="_blank" rel="noopener">View Live</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="portfolio">
+          <div class="thumb" style="background-image:url('https://thereportinghub.com/img/power-bi-dashboards/marketing-campaign-dashboard.svg');"></div>
+          <div class="content">
+            <h4>Retail Sales Data Analysis</h4>
+            <p>Retail sales analytics project focusing on demand signals, SKU performance, and promotion lift — delivered with reproducible analysis and clear insights.</p>
+            <ul>
+              <li>Sales trend segmentation</li>
+              <li>Promotion effectiveness analysis</li>
+              <li>Actionable SKU prioritization</li>
+            </ul>
+            <div style="margin-top:10px">
+              <span class="tag">Power BI</span><span class="tag">SQL</span><span class="tag">Visualization</span>
+            </div>
+            <div class="actions" style="margin-top:12px">
+              <a class="btn outline" href="https://github.com/rahuldhakar-tech/Retail-Data-Analysis/tree/main" target="_blank" rel="noopener">Code</a>
+              <a class="btn primary" href="https://github.com/rahuldhakar-tech/Retail-Data-Analysis/tree/main" target="_blank" rel="noopener">View Live</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE & LEADERSHIP -->
+  <section id="experience" class="reveal">
+    <div class="container">
+      <h2 class="section-title">Experience &amp; Leadership</h2>
+      <p class="section-sub">A track record of leadership, operational excellence, and measurable business impact</p>
+
+      <div class="exp-cards">
+        <div class="exp-card">
+          <h4>Owner's Office Intern <span class="exp-meta">2024 • India • Internship</span></h4>
+          <p><strong>Ice Block Manufacturing Unit</strong></p>
+          <ul>
+            <li>Conducted comprehensive market-gap analysis for export opportunities</li>
+            <li>Designed and implemented go-to-market pilot strategy</li>
+            <li>Led production planning optimization initiatives</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="tag">Market Analysis</span><span class="tag">Strategy</span><span class="tag">Operations</span>
+          </div>
+
+          <!-- Files button (now styled like View Live) -->
+          <div style="margin-top:12px">
+            <a class="btn primary" href="https://drive.google.com/drive/folders/1iPhl16At3olH-XEuT04biBJKoGfS7kLy" target="_blank" rel="noopener">Files</a>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <h4>Lead Coordinator <span class="exp-meta">2024–2025 • MANIT Bhopal • Leadership</span></h4>
+          <p><strong>ICAMT-2025</strong></p>
+          <ul>
+            <li>End-to-end event logistics management for 150–200 attendees</li>
+            <li>Comprehensive sponsor management and partnership development</li>
+            <li>Cross-functional team coordination and project delivery</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="tag">Event Management</span><span class="tag">Stakeholder Management</span><span class="tag">Leadership</span>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <h4>Fresher Representative <span class="exp-meta">2023–2024 • MANIT Bhopal • Extracurricular</span></h4>
+          <p><strong>Entrepreneurship Cell (E-Cell)</strong></p>
+          <ul>
+            <li>Student engagement strategy and community building</li>
+            <li>Workshop organization and educational program development</li>
+            <li>Entrepreneurship ecosystem development</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="tag">Community Building</span><span class="tag">Program Management</span><span class="tag">Innovation</span>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <h4>Class Representative (CR) <span class="exp-meta">2022–2024 • MANIT Bhopal • Leadership</span></h4>
+          <p><strong>Materials &amp; Metallurgical Engineering</strong></p>
+          <ul>
+            <li>Student-faculty liaison and communication facilitation</li>
+            <li>Process improvements for cohort operations</li>
+            <li>Academic advocacy and support coordination</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="tag">Communication</span><span class="tag">Process Improvement</span><span class="tag">Advocacy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS & EXPERTISE -->
+  <section id="skills" class="reveal">
+    <div class="container">
+      <h2 class="section-title">Skills &amp; Expertise</h2>
+      <p class="section-sub">Technical proficiency and operational expertise across data analytics and business optimization</p>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>📊 Data &amp; Analytics</h3>
+          <div class="skill"><span class="label">Power BI</span><div class="progress"><div style="width:90%"></div></div><span class="percent">90%</span></div>
+          <div class="skill"><span class="label">MySQL</span><div class="progress"><div style="width:85%"></div></div><span class="percent">85%</span></div>
+          <div class="skill"><span class="label">Excel</span><div class="progress"><div style="width:95%"></div></div><span class="percent">95%</span></div>
+          <div class="skill"><span class="label">Google Sheets</span><div class="progress"><div style="width:90%"></div></div><span class="percent">90%</span></div>
+        </div>
+
+        <div class="skill-card">
+          <h3>⚙️ Operations</h3>
+          <div class="skill"><span class="label">Inventory Management</span><div class="progress"><div style="width:85%"></div></div><span class="percent">85%</span></div>
+          <div class="skill"><span class="label">Demand Forecasting</span><div class="progress"><div style="width:80%"></div></div><span class="percent">80%</span></div>
+          <div class="skill"><span class="label">S&amp;OP</span><div class="progress"><div style="width:85%"></div></div><span class="percent">85%</span></div>
+          <div class="skill"><span class="label">Capacity Planning</span><div class="progress"><div style="width:88%"></div></div><span class="percent">88%</span></div>
+        </div>
+
+        <div class="skill-card">
+          <h3>🔧 Process Improvement</h3>
+          <div class="skill"><span class="label">Lean/Six Sigma</span><div class="progress"><div style="width:75%"></div></div><span class="percent">75%</span></div>
+          <div class="skill"><span class="label">KPI Design</span><div class="progress"><div style="width:90%"></div></div><span class="percent">90%</span></div>
+          <div class="skill"><span class="label">Root Cause Analysis</span><div class="progress"><div style="width:85%"></div></div><span class="percent">85%</span></div>
+          <div class="skill"><span class="label">Agile</span><div class="progress"><div style="width:80%"></div></div><span class="percent">80%</span></div>
+        </div>
+
+        <div class="skill-card">
+          <h3>🤝 Soft Skills</h3>
+          <div class="skill"><span class="label">Stakeholder Management</span><div class="progress"><div style="width:90%"></div></div><span class="percent">90%</span></div>
+          <div class="skill"><span class="label">Executive Reporting</span><div class="progress"><div style="width:85%"></div></div><span class="percent">85%</span></div>
+          <div class="skill"><span class="label">Project Steering</span><div class="progress"><div style="width:88%"></div></div><span class="percent">88%</span></div>
+          <div class="skill"><span class="label">Team Leadership</span><div class="progress"><div style="width:85%"></div></div><span class="percent">85%</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS & TECHNOLOGIES -->
+  <section id="tools" class="tools reveal">
+    <div class="container">
+      <h2 class="section-title">Tools &amp; Technologies</h2>
+      <div class="tools-grid">
+        <span>Power BI</span><span>SQL Server</span><span>MySQL</span><span>Excel</span>
+        <span>Google Sheets</span><span>DAX</span><span>Git</span><span>Agile</span>
+        <span>Lean</span><span>Six Sigma</span><span>Excel (Advanced)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="reveal">
+    <div class="container">
+      <h2 class="section-title">Let's Make Something Amazing</h2>
+      <p class="section-sub">Ready to transform your data into actionable insights? Let's discuss your project.</p>
+
+      <div class="contact-grid">
+        <div class="contact-info card">
+          <h3>Get in Touch</h3>
+          <p><b>Email:</b> rahuldhakad0802@gmail.com</p>
+          <p><b>Phone:</b> +91-7566509984</p>
+
+          <h4>Connect With Me</h4>
+          <p>
+            <a href="https://github.com/rahuldhakar-tech" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
+            <a href="https://github.com/rahuldhakar-tech" target="_blank" rel="noopener">LinkedIn</a>
+          </p>
+
+          <div class="resume">
+            <a href="https://drive.google.com/file/d/1L52hkxEOlDwyBle3AIhDKfqNS9OmyGnm/view?usp=sharing" target="_blank" rel="noopener">📄 Download Resume (PDF)</a>
+          </div>
+        </div>
+
+        <form class="contact-form card" onsubmit="event.preventDefault(); alert('Thanks! I will get back to you shortly.');">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <select>
+            <option>Select budget range (optional)</option>
+            <option>Less than $1,000</option>
+            <option>$1,000 – $5,000</option>
+            <option>$5,000 – $10,000</option>
+            <option>Above $10,000</option>
+          </select>
+          <textarea placeholder="Tell me about your project, goals, and how I can help…" required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h3 style="margin-top:0;color:var(--text)">Rahul Singh Dhakar</h3>
+        <p style="color:var(--muted);max-width:420px">Data Analytics &amp; Operations Professional building actionable insights for business growth.</p>
+      </div>
+      <div>
+        <h4 style="margin:0 0 8px">Contact</h4>
+        <div style="color:var(--muted)">rahuldhakad0802@gmail.com<br/>+91-7566509984<br/>Bhopal, India</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:28px;color:var(--muted)">© <span id="year"></span> Rahul Singh Dhakar. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // mobile menu toggle
+    const btn = document.getElementById('menuBtn');
+    const mobile = document.getElementById('mobileNav');
+    btn?.addEventListener('click', () => { mobile.style.display = mobile.style.display === 'block' ? 'none' : 'block'; });
+
+    // reveal on scroll
+    const io = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} }); },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // simple nav spy
+    const sections = Array.from(document.querySelectorAll('section[id]'));
+    const navLinks = Array.from(document.querySelectorAll('header nav a'));
+    const spy = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        const id = entry.target.id;
+        const link = navLinks.find(a => a.getAttribute('href') === '#'+id);
+        if(link){
+          if(entry.isIntersecting) { navLinks.forEach(l=>l.classList.remove('active')); link.classList.add('active'); }
+        }
+      });
+    },{threshold:.5});
+    sections.forEach(sec=>sec && spy.observe(sec));
+
+    // Smooth scroll offset fix for header (when clicking nav links)
+    document.querySelectorAll('header nav a, .mobile-nav a').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const href = a.getAttribute('href');
+        if(!href || href[0] !== '#') return;
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if(!target) return;
+        const y = target.getBoundingClientRect().top + window.pageYOffset - 80; // header offset
+        window.scrollTo({top: y, behavior: 'smooth'});
+        // close mobile nav if open
+        if(mobile && mobile.style.display === 'block') mobile.style.display = 'none';
+      });
+    });
+  </script>
+</body>
+</html>
